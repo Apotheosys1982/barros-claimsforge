@@ -1,0 +1,34 @@
+{
+  "version": "training-1",
+  "customers": [
+    ["AC-22", "Lumen Research Lab"],
+    ["NM-1", "North Mill"],
+    ["AS-2", "Aster Supply"],
+    ["MW-3", "Mesa Works"],
+    ["LT-4", "Lake Trading"]
+  ],
+  "products": [
+    "SKU-14",
+    "PX-14",
+    "AX-120",
+    "AX-12",
+    "XP-3",
+    "XM-4",
+    "XR-98",
+    "BT-8"
+  ],
+  "prices": [
+    ["AC-22", "SKU-14", 2450],
+    ["NM-1", "PX-14", 2500],
+    ["NM-1", "AX-120", 1250],
+    ["AS-2", "AX-12", 1250],
+    ["NM-1", "XP-3", 1800],
+    ["MW-3", "XM-4", 850],
+    ["LT-4", "XR-98", 475],
+    ["AS-2", "BT-8", 1875]
+  ],
+  "existing": [
+    ["AC-22", "PO-4100"],
+    ["NM-1", "PO-1540"]
+  ]
+}

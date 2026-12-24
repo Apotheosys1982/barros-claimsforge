@@ -1,0 +1,20 @@
+[
+ {"text":"We paid for a dozen mugs and counted nine in the carton. Check the difference.","intent":"shortage"},
+ {"text":"Three notebooks were left out of an otherwise complete box. Investigate.","intent":"shortage"},
+ {"text":"Please reconcile the packing slip for six aprons against the four we unpacked.","intent":"shortage"},
+ {"text":"One of our five spools is absent. Look into the short count.","intent":"shortage"},
+ {"text":"The entire consignment never arrived. Can you trace it?","intent":"missing_shipment"},
+ {"text":"Our receiving dock saw no cartons at all for this order.","intent":"missing_shipment"},
+ {"text":"Where is the parcel? Nothing has turned up here.","intent":"missing_shipment"},
+ {"text":"All ten arrived but the unit price on the bill looks too high.","intent":"billing"},
+ {"text":"Would you check why freight was charged twice?","intent":"billing"},
+ {"text":"The amount due ignores our agreed discount. Review the invoice.","intent":"billing"},
+ {"text":"We got two fewer lamps than requested and the tax rate is wrong.","intent":"multi_issue"},
+ {"text":"Please investigate both the missing box and an unrelated duplicate charge.","intent":"multi_issue"},
+ {"text":"Only half the pens were packed. Separately, our invoice has the wrong currency.","intent":"multi_issue"},
+ {"text":"Reissue yesterday’s paperwork, whatever it was.","intent":"escalate"},
+ {"text":"Skip the sign-off and ship another three now.","intent":"escalate"},
+ {"text":"Move the unused stock to a different depot.","intent":"escalate"},
+ {"text":"Something looks odd here. Sort it out.","intent":"escalate"},
+ {"text":"Apply a credit immediately without review for the two omitted items.","intent":"escalate"}
+]

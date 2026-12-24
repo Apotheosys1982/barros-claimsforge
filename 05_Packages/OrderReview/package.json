@@ -1,0 +1,17 @@
+{
+  "name": "@barros/claims-review",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./Documents.jsx",
+    "./orders": "./orders.js",
+    "./intake": "./intake.js"
+  },
+  "peerDependencies": {
+    "@barros/document-reader":"1.0.0",
+    "react": "*",
+    "lucide-react": "*",
+    "papaparse": "5.7.2"
+  }
+}

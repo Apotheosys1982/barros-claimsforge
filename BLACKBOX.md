@@ -1,0 +1,5 @@
+# ClaimsForge 0.5.0 · 24 December 2026
+
+Mac, Node 22.22.3, Chrome. All 48 Node tests passed including six new registry cases. Existing browser exercises passed for the 10 fixture paths, operator controls, history and desktop/mobile layouts. The scan challenge read a random order and quantity in an image-only PDF. A blank page triggered uncertainty. A changed proposal was held until corrected and separately approved. Substituting a static recognizer failed on the unseen order. No raw scan appeared in the observed request bodies.
+
+The private Gateway checks used isolated virtual credentials, separate EDI and intake reviews, stale writes, scoped denial, attribution, restart and recovery. Public sandbox results do not qualify private operations. See [Gateway acceptance evidence](https://github.com/Apotheosys1982/barros-remote-gateway/blob/v0.1.0-rc.2/BLACKBOX.md). No claim of live ERP access, general OCR accuracy or physical device qualification.

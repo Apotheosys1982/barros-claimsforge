@@ -1,0 +1,16 @@
+{
+  "name": "@barros/document-reader",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./read-document.js",
+    "./assets": "./assets.js",
+    "./language": "./language.js"
+  },
+  "peerDependencies": {
+    "pdfjs-dist": "6.5.438",
+    "tesseract.js": "7.0.0",
+    "@tesseract.js-data/eng": "1.0.0"
+  }
+}

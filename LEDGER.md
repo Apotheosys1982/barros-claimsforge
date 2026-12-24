@@ -1,0 +1,3 @@
+# BARROS-GATEWAY-002
+
+Preserved and independently recovered local 0.4.0 a0143b8. Inspecting a second document used to replace the first review. Review lookup now derives the latest event and revision per document. The shared audit cursor orders events. The delivery layer originally owned OCR and reconciliation. Standalone ClaimsForge now supplies both packages. No second Lex implementation was established. The first registry test imported a package alias only present in Gateway. Switched to the application-owned source and verified all 48 tests in the standalone project. Customer ID and display name now share a duplicate check. See DOCUMENTS.md for unresolved boundaries.

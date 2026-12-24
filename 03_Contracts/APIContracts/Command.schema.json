@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "op": {
+      "type": "string",
+      "enum": [
+        "new",
+        "step",
+        "approve",
+        "inject",
+        "recover",
+        "deny",
+        "answer",
+        "ask",
+        "stress",
+        "branch",
+        "reset",
+        "select"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "scenario": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 15
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 999999
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "Demonstration",
+        "Guided training",
+        "Independent practice",
+        "Assessment",
+        "Stress test"
+      ]
+    },
+    "hard": {
+      "type": "boolean"
+    },
+    "value": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "size": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 200
+    }
+  },
+  "required": [
+    "op",
+    "revision"
+  ],
+  "additionalProperties": false
+}

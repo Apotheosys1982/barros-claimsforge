@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "account": {
+      "type": "string",
+      "pattern": "^[A-Z0-9-]{1,40}$"
+    },
+    "po": {
+      "type": "string",
+      "pattern": "^[A-Z0-9-]{1,40}$"
+    },
+    "product": {
+      "type": "string",
+      "pattern": "^[A-Z0-9-]{1,40}$"
+    },
+    "quantity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+    },
+    "unitCents": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 999999
+    }
+  },
+  "required": [
+    "account",
+    "po",
+    "product",
+    "quantity",
+    "unitCents"
+  ],
+  "additionalProperties": false
+}
