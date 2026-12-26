@@ -1,16 +1,17 @@
-## What’s new in ClaimsForge v0.5.1
+## What’s new in ClaimsForge v0.6.0
 
-- [Open the dedicated ClaimsForge demo](https://barros-claimsforge.netlify.app/) without signing in. The first order shows how an extra zero changes $250 into $2,500.
-- Try **Check order**, **Use verified values** and **Approve simulated order** to see the decision history.
-- Download **Sample scan** or drop in a fictional PDF, JPEG or PNG. Read each page, correct uncertain fields and test the customer, product, price and duplicate checks.
-- Build the browser demo independently using its own lockfile. The full training application still requires the separately authorized CognitionForge package.
+- [Open the new operations overview](https://barros-claimsforge.netlify.app/) to see open orders, exceptions and approval counts.
+- Search by customer, order or product with Command+K or Control+K. Select **Review order** to understand the $2,250 difference in MAIL-02.
+- Use **Upload document** for in-browser OCR and field review. Return to a draft after inspecting another order.
+- Open **Ask assistant** to explain the selected record. The read-only assistant cannot approve or correct orders.
+- Inspect actual registry checks, cancel or confirm simulated approval, review decision history and switch to dark mode in Settings.
 
-Use synthetic or fully redacted data. English OCR supports printed orders with one line item, up to 20 pages and 15 MB. Reset or reload clears the tab. Approval has no live ERP effect.
+### Verification and limits
 
-### Verification and recovery
+This is the first application using [BARROS Surface v0.1.0](https://github.com/Apotheosys1982/barros-surface/releases/tag/v0.1.0). The full local training application still needs the separately authorized CognitionForge archive. The browser sandbox has its own lockfile. Use fictional or redacted documents only. Reload clears the temporary workspace. No ERP or private records are connected.
 
-The public entry uses the existing ClaimsForge reader and review engine. The private Gateway adapter is unchanged. All 48 local tests passed. A fresh image-only order passed through recognition, a mismatch hold, correction and approval on the deployed site. Mobile verification used a browser viewport. Physical devices and production transactions remain outside this release.
+All 48 original tests passed. Browser tests cover fresh image-only PDF recognition, mismatch holds, correction, separate confirmation, draft continuity and eight viewport widths. Physical iPhone, screen-reader and private Gateway acceptance were not exercised in this release.
 
-Download the named tarball or Git bundle, source-inventory.json and SHA256SUMS. With all four files together run `shasum -a 256 -c SHA256SUMS`.
+[Verification](https://github.com/Apotheosys1982/barros-claimsforge/blob/v0.6.0/BLACKBOX.md) · [Recovery](https://github.com/Apotheosys1982/barros-claimsforge/blob/v0.6.0/RECOVERY.md) · [Credits](https://github.com/Apotheosys1982/barros-claimsforge/blob/v0.6.0/NOTICE.md)
 
-[Recovery](https://github.com/Apotheosys1982/barros-claimsforge/blob/v0.5.1/RECOVERY.md) · [BLACKBOX](https://github.com/Apotheosys1982/barros-claimsforge/blob/v0.5.1/BLACKBOX.md) · [Licenses and credits](https://github.com/Apotheosys1982/barros-claimsforge/blob/v0.5.1/NOTICE.md)
+Download the named source tarball, Git bundle, source-inventory.json and SHA256SUMS. Run `shasum -a 256 -c SHA256SUMS` with all files together.

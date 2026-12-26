@@ -9,3 +9,5 @@ ClaimsForge is a BARROS application by John P. Barros III. The [sandbox lockfile
 - [ShieldCN](https://shieldcn.dev/docs) generated the [release badges](docs/badges/sources.txt). Logos and names belong to their respective owners.
 
 The build emits [third-party notices](https://barros-claimsforge.netlify.app/notices.txt) alongside browser assets. The full training build requires a separately obtained CognitionForge package. Its [license](vendor/CognitionForge-LICENSE.txt) and [notice](vendor/CognitionForge-NOTICE.md) remain in the repository. The package itself is excluded.
+
+The workspace includes a verified snapshot of [BARROS Surface](05_Packages/Surface/README.md) under its [evaluation terms](05_Packages/Surface/LICENSE). The decorative shipping-port illustration was generated for ClaimsForge. No RealtyForge source or private records are bundled.

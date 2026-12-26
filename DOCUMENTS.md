@@ -1,6 +1,6 @@
 # Review environments
 
-For the v0.5.1 public sandbox use the [independent build](RECOVERY.md). The v0.5.0 training and service contract below still applies to the controlled root application. The public demo keeps decisions in memory only.
+For the v0.6.0 public sandbox use the [independent build](RECOVERY.md). The v0.5.0 training and service contract below still applies to the controlled root application. The public demo keeps decisions in memory only.
 
 # Authoritative workflow · 0.5.0
 

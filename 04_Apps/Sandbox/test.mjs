@@ -20,6 +20,7 @@ p.on("console", (m) => {
     logs.push(m.text().slice(0, 180));
 });
 p.setDefaultTimeout(10000);
+if (process.env.DEMO_URL) p.setDefaultNavigationTimeout(90000);
 const shot = async (name) => {
   await p.evaluate(() => document.fonts.ready);
   assert(
@@ -36,6 +37,21 @@ const shot = async (name) => {
       ),
     });
     await p.evaluate(() => window.scrollTo(0, 0));
+    await p.evaluate(async () => {
+      await document.fonts.ready;
+      const banner = document.querySelector(".brief");
+      if (banner) {
+        const src = getComputedStyle(banner).backgroundImage
+          .split('url("')[1]?.split('")')[0];
+        if (!src) throw Error("Missing briefing illustration");
+        const image = new Image();
+        image.src = src;
+        await image.decode();
+      }
+      await new Promise((done) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => done())),
+      );
+    });
     await p.screenshot({ path: shots + "/" + name + ".png" });
     await p.setViewportSize(prior);
   }
@@ -123,7 +139,7 @@ try {
   await p
     .locator("input[type=file]")
     .setInputFiles({ name: "unseen.pdf", mimeType: "application/pdf", buffer });
-  await p.locator(".proof pre").waitFor({ timeout: 75000 });
+  await p.locator(".proof pre").waitFor({ timeout: process.env.DEMO_URL ? 360000 : 75000 });
   const ms = Date.now() - started;
   assert((await p.locator(".proof pre").innerText()).includes(order));
   assert.equal(
@@ -199,7 +215,7 @@ try {
     mimeType: "application/pdf",
     buffer: await practice.body(),
   });
-  await p.locator(".proof pre").waitFor({ timeout: 75000 });
+  await p.locator(".proof pre").waitFor({ timeout: process.env.DEMO_URL ? 360000 : 75000 });
   assert.equal(await p.getByLabel("Source Quantity").inputValue(), "24");
   assert.equal(
     await p.getByLabel("Source Product code").inputValue(),

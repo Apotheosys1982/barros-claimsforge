@@ -1,154 +1,225 @@
 {
-  "work": "BRS-CLAIMSFORGE-PUBLICATION-001",
+  "product": "ClaimsForge",
+  "release": "v0.6.0",
   "date": "2026-12-26",
-  "version": "0.5.1",
-  "applicationCommit": "8b7c5bd877a47fb56fc47bafe7458c5d9a45a78f",
-  "prior": "8e22c775c86d5c334cf1e2939af4f5ca2d45a5b7",
-  "baselineFiles": 105,
-  "training": {
-    "node": "22.22.3",
-    "npm": "10.9.8",
-    "runtimeFilesVerified": 35,
-    "nodePassed": 48,
-    "nodeFailed": 0,
-    "documentPaths": 10,
-    "rasterOrder": 690250,
-    "quantity": 83,
-    "substitution": "rejected: independent order was not read"
+  "work": "BRS-SURFACE-GENESIS-001",
+  "testedRuntime": "07d358a556d60b453809a5b2061a60b3e667b82f",
+  "approvedDesign": "d4fb40659e02196f98564fb299875d7248156191",
+  "surface": {
+    "owner": "Apotheosys1982/barros-surface",
+    "tag": "v0.1.0",
+    "source": "src/",
+    "files": {
+      "components.jsx": "56822bdfc5a0e3ed36596e7fce08a976977987d58a3ae02ac040638442a9a286",
+      "patterns.css": "bba0f603d05ffbe54add501fd2d276e6b6815d9a0b0f487e7fba7e664bfaa553",
+      "tokens.css": "221d452ae822cec7b5f0f55e0d3901268e74daf7b9f0bdee5d83432cef88d788",
+      "workspace.css": "272e83cfe91a28fad7993e2076a621ecb01cfa217459ae80873e11ea44a90173"
+    }
   },
-  "local": {
-    "origin": "http://127.0.0.1:4176",
-    "chrome": "159.0.8154.113",
-    "order": "948166",
-    "qty": "51",
-    "ms": 1326,
-    "sha256": "b2308800074498e3da98c8059a63182fa5f2ef28ddc91e2046be1770b0e57d9b",
-    "checks": [
-      "desktop",
-      "image-only OCR",
-      "blank page",
-      "confirmation",
-      "mismatch",
-      "correction",
-      "approval",
-      "reset",
-      "mobile approval",
-      "CSV duplicate",
-      "price hold",
-      "mobile sample PDF through approval"
+  "deployment": {
+    "url": "https://barros-claimsforge.netlify.app",
+    "id": "6b303a765b4d44eeef6326c2",
+    "files": [
+      {
+        "path": "assets/chunk-W6DARM7I.js",
+        "bytes": 833,
+        "sha256": "fce38a03dea32d1a4a810a8e08246ec306c6e18736d174894b493b088c501820",
+        "strippedHostingComment": false
+      },
+      {
+        "path": "assets/english.js",
+        "bytes": 3937224,
+        "sha256": "841915e930bb1927067cadee3ebc500611c4e93ff0ce48240a9b1f2cd8fd1ad1",
+        "strippedHostingComment": false
+      },
+      {
+        "path": "assets/example.pdf",
+        "bytes": 103362,
+        "sha256": "1a501a9e5d447aa601a71344c96b9f0a4b86bdce55737a24dbf90d6c41a5a8d7",
+        "strippedHostingComment": false
+      },
+      {
+        "path": "assets/inter-latin-wght-normal-6JQDYOT4.woff2",
+        "bytes": 48368,
+        "sha256": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90",
+        "strippedHostingComment": false
+      },
+      {
+        "path": "assets/language-core.js",
+        "bytes": 3896484,
+        "sha256": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+        "strippedHostingComment": false
+      },
+      {
+        "path": "assets/pages.js",
+        "bytes": 1327591,
+        "sha256": "b4c8353ded0d88d2e2009574a29eb4e0c3ff7e942ecdf51ef5f71566a9667f31",
+        "strippedHostingComment": false
+      },
+      {
+        "path": "assets/port-AO6MPCTI.webp",
+        "bytes": 548628,
+        "sha256": "cc685d256b8f12e09256fc24c9d6ddfea61e5de9c256c610d6dcd30e27412110",
+        "strippedHostingComment": false
+      },
+      {
+        "path": "assets/read-document-5G7PXOYF.js",
+        "bytes": 522022,
+        "sha256": "6e52f7980b34644de9a08c3567125a71d679b7b598921cf62c2f06ce0c335f2c",
+        "strippedHostingComment": false
+      },
+      {
+        "path": "assets/reader.js",
+        "bytes": 111473,
+        "sha256": "87b315f443ebde87ad2636f9de265fb8f3e6c208e57bf2f69521b22e4272f23b",
+        "strippedHostingComment": false
+      },
+      {
+        "path": "index.html",
+        "bytes": 1009,
+        "sha256": "2e4d10d04c09c1c33bc3634377f94299a10edc7e2bd1eadd43e985b3904fe492",
+        "strippedHostingComment": true
+      },
+      {
+        "path": "main.css",
+        "bytes": 15611,
+        "sha256": "4995259fe9b51e8d505c3538d81e4ca2555d8784abd62395c94c65f70537bb79",
+        "strippedHostingComment": false
+      },
+      {
+        "path": "main.js",
+        "bytes": 289939,
+        "sha256": "4e75df7e20b737c7cd2ba3acf76b5a50ece6c8793aa42f3c2788e4b1760372a9",
+        "strippedHostingComment": false
+      },
+      {
+        "path": "notices.txt",
+        "bytes": 49963,
+        "sha256": "f723eae572e0ba18b40d84a0795376cc5b55d72e3aaabcbf2109b027405a7fe0",
+        "strippedHostingComment": false
+      }
     ],
-    "sameOriginGets": 40,
-    "errors": [],
-    "logs": []
+    "headers": [
+      "form-action none",
+      "frame-ancestors none",
+      "no-referrer",
+      "nosniff"
+    ],
+    "restrictedPathChecks404": 5
   },
-  "live": {
-    "origin": "https://barros-claimsforge.netlify.app",
-    "chrome": "159.0.8154.113",
-    "order": "491373",
-    "qty": "58",
-    "ms": 2401,
-    "sha256": "26f68b24dc1f0ac1010beed729149841bdf40719c0d01c5e25362b72c4b1bfc2",
-    "checks": [
-      "desktop",
-      "image-only OCR",
-      "blank page",
-      "confirmation",
-      "mismatch",
-      "correction",
-      "approval",
-      "reset",
-      "mobile approval",
-      "CSV duplicate",
-      "price hold",
-      "mobile sample PDF through approval"
-    ],
-    "sameOriginGets": 40,
-    "errors": [],
-    "logs": []
-  },
-  "deploy": "6b3022b4d25d7bd27e5d20b2",
-  "viewports": [
-    [
-      1440,
-      1000
-    ],
-    [
-      390,
-      844
-    ]
+  "widths": [
+    1440,
+    1081,
+    1024,
+    768,
+    650,
+    390,
+    360,
+    320
   ],
-  "assetComparison": "decoded response bytes, excluding Netlify hosting comment in index.html and host configuration _headers",
-  "assets": [
+  "liveChecks": [
     {
-      "path": "assets/chunk-W6DARM7I.js",
-      "bytes": 833,
-      "sha256": "fce38a03dea32d1a4a810a8e08246ec306c6e18736d174894b493b088c501820"
+      "origin": "https://barros-claimsforge.netlify.app",
+      "chrome": "159.0.8154.113",
+      "order": "933715",
+      "qty": "46",
+      "ms": 121237,
+      "sha256": "34f0a01bc90b8847836d297cecae93e19a098754abb363a49a0eabb329b249e1",
+      "checks": [
+        "desktop",
+        "image-only OCR",
+        "blank page",
+        "confirmation",
+        "mismatch",
+        "correction",
+        "approval",
+        "reset",
+        "mobile approval",
+        "CSV duplicate",
+        "price hold",
+        "mobile sample PDF through approval"
+      ],
+      "sameOriginGets": 40,
+      "errors": [],
+      "logs": []
     },
     {
-      "path": "assets/english.js",
-      "bytes": 3937224,
-      "sha256": "841915e930bb1927067cadee3ebc500611c4e93ff0ce48240a9b1f2cd8fd1ad1"
-    },
-    {
-      "path": "assets/example.pdf",
-      "bytes": 103362,
-      "sha256": "1a501a9e5d447aa601a71344c96b9f0a4b86bdce55737a24dbf90d6c41a5a8d7"
-    },
-    {
-      "path": "assets/inter-latin-wght-normal-6JQDYOT4.woff2",
-      "bytes": 48368,
-      "sha256": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90"
-    },
-    {
-      "path": "assets/language-core.js",
-      "bytes": 3896484,
-      "sha256": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680"
-    },
-    {
-      "path": "assets/pages.js",
-      "bytes": 1327591,
-      "sha256": "b4c8353ded0d88d2e2009574a29eb4e0c3ff7e942ecdf51ef5f71566a9667f31"
-    },
-    {
-      "path": "assets/read-document-5G7PXOYF.js",
-      "bytes": 522022,
-      "sha256": "6e52f7980b34644de9a08c3567125a71d679b7b598921cf62c2f06ce0c335f2c"
-    },
-    {
-      "path": "assets/reader.js",
-      "bytes": 111473,
-      "sha256": "87b315f443ebde87ad2636f9de265fb8f3e6c208e57bf2f69521b22e4272f23b"
-    },
-    {
-      "path": "assets/source-serif-4-latin-standard-normal-CTFEAZ5J.woff2",
-      "bytes": 122360,
-      "sha256": "f2ea9c12d2fe9bd3a9589b02ad2c0909da88f30938c91adc838c4f4098f9f9e0"
-    },
-    {
-      "path": "index.html",
-      "bytes": 1009,
-      "sha256": "413a69458eaef7f56d53fde45d290fb89bd980b86eede91ceb16baf05d1ad644"
-    },
-    {
-      "path": "main.css",
-      "bytes": 7093,
-      "sha256": "db6af30c5968115383fbc6000f3b7baf7dc0878ea20cb1fc47465e54af10cae8"
-    },
-    {
-      "path": "main.js",
-      "bytes": 269940,
-      "sha256": "bacf14981fb2d449894be570f3301d87794dd122bf2dd825da7c6fc3d546372b"
-    },
-    {
-      "path": "notices.txt",
-      "bytes": 49963,
-      "sha256": "f723eae572e0ba18b40d84a0795376cc5b55d72e3aaabcbf2109b027405a7fe0"
+      "checks": [
+        "Keyboard search, navigation collapse and pending activity",
+        "Explicit unavailable record response",
+        "Conflict trace and source-bound answer",
+        "Rejected assistant request",
+        "Cancelled approval, explicit confirmation and 3 receipts",
+        "Draft retained while another order was corrected and approved",
+        "Light and dark theme controls",
+        "Responsive navigation, queue, review and intake at 8 widths"
+      ],
+      "errors": []
     }
   ],
-  "unqualified": [
-    "physical devices",
-    "live ERP",
-    "general OCR accuracy",
-    "private service deployment"
-  ]
+  "localChecks": [
+    {
+      "origin": "http://127.0.0.1:4176",
+      "chrome": "159.0.8154.113",
+      "order": "931588",
+      "qty": "69",
+      "ms": 1326,
+      "sha256": "ff9445b17d1cb161cb2760587745c89217b84e344572176a187aee98e1ace619",
+      "checks": [
+        "desktop",
+        "image-only OCR",
+        "blank page",
+        "confirmation",
+        "mismatch",
+        "correction",
+        "approval",
+        "reset",
+        "mobile approval",
+        "CSV duplicate",
+        "price hold",
+        "mobile sample PDF through approval"
+      ],
+      "sameOriginGets": 40,
+      "errors": [],
+      "logs": []
+    },
+    {
+      "checks": [
+        "Keyboard search, navigation collapse and pending activity",
+        "Explicit unavailable record response",
+        "Conflict trace and source-bound answer",
+        "Rejected assistant request",
+        "Cancelled approval, explicit confirmation and 3 receipts",
+        "Draft retained while another order was corrected and approved",
+        "Light and dark theme controls",
+        "Responsive navigation, queue, review and intake at 8 widths"
+      ],
+      "errors": []
+    }
+  ],
+  "cleanBuild": "Locked installation from npm cache. Dist matched the isolated release build.",
+  "limits": [
+    "Desktop Chrome and responsive viewport testing only",
+    "No physical iPhone or assistive technology acceptance",
+    "Temporary synthetic environment",
+    "No external transaction or live model"
+  ],
+  "recovery": "See release source-inventory.json for the final documentation and test-inclusive commit. See SHA256SUMS for asset digests.",
+  "originalTests": {
+    "passCount": 48,
+    "failures": 0,
+    "skips": 0
+  },
+  "training": [
+    "Root build with separately authorized dependency",
+    "Browser training paths including ten EDI scenarios",
+    "Independent raster order 584240, quantity 72",
+    "Simulated extraction rejected by independent scan test"
+  ],
+  "networkObservations": [
+    "Initial cold live OCR run exceeded 75 seconds during English asset load",
+    "Parallel download probes received partial transfers. Large files were retrieved via HTTP byte ranges and reassembled before comparison.",
+    "Public test permits 360 seconds for cold transfer and OCR. Local limit remains 75 seconds."
+  ],
+  "gateway": "Integration retained. No private Gateway session tested."
 }

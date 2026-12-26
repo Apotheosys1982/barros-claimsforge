@@ -15,3 +15,18 @@ The reviewer confirms the source before import. An entry mismatch requires corre
 ## Publication boundary
 
 The [builder](04_Apps/Sandbox/build.mjs) bundles the review UI and engine under a locked dependency set, checks the module inputs and copies reader assets, notices and a fictional sample. Only its generated `dist` directory goes to Netlify. The [response policy](04_Apps/Sandbox/_headers) limits browser connections and prevents form submission. No private service or controlled runtime archive is part of the build.
+
+## Surface v0.1.0 integration
+
+The [consumer adapter](04_Apps/Sandbox/workspace.jsx) projects the current ledger into Surface controls. [Four files](05_Packages/Surface/manifest.json) are checked before bundling. Code and fonts are served by this application. No runtime request to the gallery is required. The [component contract](05_Packages/Surface/README.md) describes the owner and upgrade procedure.
+
+The overview compares visible entry values with the source. Only a check receipt creates the reconciled event. The source quantity, proposed quantity and absolute total difference are calculated from integer quantities and cents. Documents keeps a draft while another record is selected. Confirming a simulated approval invokes the existing domain transition with the captured record revision. Dismissing the dialog creates no receipt.
+
+| Request | Read boundary | Observable result |
+| --- | --- | --- |
+| Which orders need attention? | Current tab’s unapproved items | Ordered list with links and exception count |
+| Explain the selected order | Source, current entry and existing checks | Differences and a record link. Unchecked registry status stays pending. |
+| Explain PO-999999 | Current items | Explicit missing-order response in the tested workspace |
+| Approve MAIL-02 | No write capability | Refusal and unchanged mismatch. Only confirmed review can produce an approval. |
+
+The assistant uses deterministic matching with a bounded history. It cannot inspect external records, call a model or submit transactions. The [interaction experiment](04_Apps/Sandbox/surface.test.mjs) exercises these boundaries.

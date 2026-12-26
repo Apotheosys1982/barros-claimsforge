@@ -6,6 +6,7 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
 const errors = [],
   checks = [];
 page.setDefaultTimeout(4200);
+if (process.env.DEMO_URL) page.setDefaultNavigationTimeout(90000);
 page.on("pageerror", (e) => errors.push(e.message));
 page.on("console", (m) => {
   if (["warning", "error"].includes(m.type())) errors.push(m.text());
@@ -17,6 +18,21 @@ const see = async (text) =>
 const capture = async (name) => {
   if (process.env.SHOTS) {
     mkdirSync(process.env.SHOTS, { recursive: true });
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      const banner = document.querySelector(".brief");
+      if (banner) {
+        const src = getComputedStyle(banner).backgroundImage
+          .split('url("')[1]?.split('")')[0];
+        if (!src) throw Error("Missing briefing illustration");
+        const image = new Image();
+        image.src = src;
+        await image.decode();
+      }
+      await new Promise((done) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => done())),
+      );
+    });
     await page.screenshot({ path: process.env.SHOTS + "/" + name + ".png" });
   }
 };

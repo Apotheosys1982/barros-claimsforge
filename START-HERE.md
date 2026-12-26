@@ -1,7 +1,7 @@
-# Start with an order
+# Start with the $2,250 exception
 
-[Open the sandbox](https://barros-claimsforge.netlify.app/) and try the [extra-zero exercise](README.md#find-the-extra-zero). The [practice PDF](05_Packages/OrderReview/example.pdf) is synthetic. Always inspect the image before confirming a value.
+Open [ClaimsForge](https://barros-claimsforge.netlify.app/) and select **Review order** for MAIL-02. Compare 10 units with 100. Choose **Check order** and inspect the actual registry result. Ask the assistant about the difference. Choose **Use verified values**, **Approve simulated order**, then **Confirm approval**. Inspect **History**.
 
-For offline review after installing dependencies, use the [public build](RECOVERY.md). For the authorized training application, open **+ → Scan documents** and follow [the review contract](DOCUMENTS.md). Earlier EDI practice scenarios have their own fixtures and journal.
+For actual OCR open **Upload document** and try **Sample scan** or your own fictional scanned order. Read the page image before confirming the source. Reload to clear the sandbox.
 
-Read the [verification receipt](BLACKBOX.md) before using the results in a demonstration.
+See [operator guidance](WORKSPACE.md), [recovery](RECOVERY.md) and [verification](BLACKBOX.md). In the separately authorized training application use **+ → Scan documents**.

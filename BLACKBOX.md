@@ -1,23 +1,17 @@
-# ClaimsForge 0.5.1 · 26 December 2026
+# ClaimsForge v0.6.0 · Verification
 
-[Machine-readable results and asset digests](BLACKBOX.json) · [Browser experiment](04_Apps/Sandbox/test.mjs)
+**December 26, 2026** · [Live evaluation](https://barros-claimsforge.netlify.app/) · [Results and served hashes](BLACKBOX.json) · [Recovery](RECOVERY.md)
 
-The release uses application commit `8b7c5bd877a47fb56fc47bafe7458c5d9a45a78f`. The final tag adds documentation and captures. The release inventory binds every tracked file to the tagged commit.
+Chrome exercised the public deployment and a local build. Layout checks covered 320, 360, 390, 650, 768, 1024, 1081 and 1440 CSS pixels. Capture checks wait for the briefing artwork to decode. Physical iPhone and screen-reader acceptance remain open.
 
-| Experiment | Observed result |
-| --- | --- |
-| Baseline recovery | All 105 prior source files agreed with the v0.5.0 distribution and preserved checkout. The bundle recovered the original commit. |
-| Controlled training build | 35 runtime files matched. All 48 Node tests passed. The browser suite exercised ten document paths, history, correction, duplicate handling and responsive controls. |
-| Training scan | A new image-only order 690250 yielded 83 units. The static reader substitution failed specifically on the unseen order. |
-| Public sandbox | Local and deployed runs used independently generated image-only PDFs with a blank second page. The live run recovered 491373 and 58 units. Approval was unavailable for a proposed 580. Correction enabled a separate local approval. |
-| Negative checks | Unconfirmed import stayed disabled. CSV duplicate and wrong-price cases were held. The blank page triggered a warning. |
-| Responsive review | Chrome desktop 1440 × 1000 and mobile layout 390 × 844. The mobile flow processed the two-page example through approval. |
-| Delivery | A separate checkout reproduced the build. All 14 served files matched after stripping the hosting comment from HTML. The host consumes _headers separately. No API, package manifest, Git config or controlled archive was served at the tested paths. |
+All 48 existing tests passed without skips. The controlled training build and browser tests passed, including ten EDI paths. The independent scan challenge rejected simulated recognition. Existing Gateway integration was retained. Private Gateway operation was outside this run.
 
-The first live pass exposed a hosting toolbar conflicting with the content policy. Disabling the toolbar and repeating the workflow yielded zero captured console warnings or errors. The final browser trace contained 40 same-origin HTTP GETs and no document POST. The independent checks cover the observed flows only. No physical phone, live ERP or private Gateway deployment was qualified in this release.
+The live browser supplied a fresh raster PDF for order **933715**, quantity **46**. Both values matched. The test also checked blank-page handling, review before intake, a blocked discrepancy, correction, cancellation, explicit approval, duplicate and price holds, retained draft, mobile review and assistant denial. The assistant has read access only. Approval creates a synthetic local result.
 
-# ClaimsForge 0.5.0 · 24 December 2026
+An initial live attempt exceeded 75 seconds during cold English OCR loading. Separate download probes returned partial responses. Larger files were checked using reassembled HTTP byte ranges. The successful browser run took 121237 ms from file selection to recognition. Public tests allow six minutes for network transfer and OCR. Local tests retain 75 seconds. A slow or interrupted transfer can delay first use.
 
-Mac, Node 22.22.3, Chrome. All 48 Node tests passed including six new registry cases. Existing browser exercises passed for the 10 fixture paths, operator controls, history and desktop/mobile layouts. The scan challenge read a random order and quantity in an image-only PDF. A blank page triggered uncertainty. A changed proposal was held until corrected and separately approved. Substituting a static recognizer failed on the unseen order. No raw scan appeared in the observed request bodies.
+## Reconstruction
 
-The private Gateway checks used isolated virtual credentials, separate EDI and intake reviews, stale writes, scoped denial, attribution, restart and recovery. Public sandbox results do not qualify private operations. See [Gateway acceptance evidence](https://github.com/Apotheosys1982/barros-remote-gateway/blob/v0.1.0-rc.2/BLACKBOX.md). No claim of live ERP access, general OCR accuracy or physical device qualification.
+From 04_Apps/Sandbox, use `npm ci --ignore-scripts` and `npm run build`. With Chrome installed, run `DEMO_URL=https://barros-claimsforge.netlify.app npm test`. Tests use fictional records. Clean local checkouts reused the npm cache. A cold installation requires registry access.
+
+Compared all 13 served files to the build after removing the Netlify hosting comment from HTML. Checked response policy separately and required 404 for five restricted paths. Release assets carry the final source identity. The runtime checkpoint in the receipt predates test capture and documentation updates.
