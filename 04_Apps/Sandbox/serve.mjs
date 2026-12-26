@@ -1,7 +1,9 @@
+import { execFile } from "node:child_process";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 const types = {
+  ".webp": "image/webp",
   ".html": "text/html",
   ".js": "text/javascript",
   ".css": "text/css",
@@ -33,6 +35,12 @@ http
     res.writeHead(200, { ...headers, "Content-Type": type });
     fs.createReadStream("dist" + url).pipe(res);
   })
-  .listen(port, "127.0.0.1", () =>
-    console.log("ClaimsForge · http://127.0.0.1:" + port),
-  );
+  .listen(port, "127.0.0.1", () => {
+    const url = "http://127.0.0.1:" + port;
+    console.log("ClaimsForge · " + url + " · Press Ctrl+C to stop");
+    if (process.platform === "darwin" && process.argv.includes("--open")) {
+      execFile("/usr/bin/open", [url], (err) => {
+        if (err) console.error("Open " + url + " in your browser.");
+      });
+    }
+  });

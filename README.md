@@ -1,3 +1,5 @@
+> **Local Surface preview** · [Launch instructions and review scope](SURFACE-PREVIEW.md). The public links and release evidence below describe the unchanged v0.5.1 release.
+
 # ClaimsForge
 
 [![Release v0.5.1](docs/badges/version.svg)](https://github.com/Apotheosys1982/barros-claimsforge/releases/tag/v0.5.1)

@@ -32,11 +32,11 @@ const built = await build({
   outdir: out,
   chunkNames: "assets/[name]-[hash]",
   assetNames: "assets/[name]-[hash]",
-  loader: { ".woff2": "file" },
+  loader: { ".webp": "file", ".woff2": "file" },
 });
 for (const name of Object.keys(built.metafile.inputs)) {
   if (
-    !/^(node_modules\/|\.\.\/\.\.\/05_Packages\/(OrderReview|DocumentReader)\/|main\.jsx$|surface\.css$)/.test(
+    !/^(node_modules\/|\.\.\/\.\.\/05_Packages\/(OrderReview|DocumentReader|Surface)\/|(main|workspace)\.jsx$|port\.webp$|surface\.css$)/.test(
       name,
     ) ||
     name.includes("cooperative-runtime")
@@ -69,6 +69,7 @@ fs.copyFileSync(
 fs.copyFileSync("_headers", out + "/_headers");
 const html = fs
   .readFileSync("../Web/index.html", "utf8")
+  .replace("#090e0d", "#0b513b")
   .replace("/main.tsx", "/main.js")
   .replace("</head>", '<link rel="stylesheet" href="/main.css"></head>')
   .replace("ClaimsForge · BARROS", "ClaimsForge · Purchase order sandbox")

@@ -47,17 +47,23 @@ try {
     response.headers()["content-security-policy"],
     /form-action 'none'/,
   );
-  await seen("Document sandbox");
+  await seen("Operations overview");
+  await seen("$2,250");
   assert.match(await p.title(), /ClaimsForge/);
-  assert(await p.locator("input[type=file]").isHidden());
+
   await shot("desktop");
+  await btn("Review order").click();
   await btn("Check order").click();
   await seen("Mismatch");
   await shot("mismatch");
   await btn("Use verified values").click();
   await seen("Ready");
+  await btn("Upload document").click();
+  await seen("Document sandbox");
+  assert(await p.locator("input[type=file]").isHidden());
   await btn("Reset sandbox").click();
   await seen("Pending");
+  await btn("Upload document").click();
   const order = String(randomInt(222222, 999999)),
     qty = String(randomInt(25, 88));
   const raster = await p.evaluate(
@@ -143,6 +149,7 @@ try {
   await btn("Use verified values").click();
   await seen("Ready");
   await btn("Approve simulated order").click();
+  await btn("Confirm approval").click();
   await p.getByText(/Approved by Sandbox reviewer/).waitFor();
   await shot("approval");
   await p.reload();
@@ -150,11 +157,13 @@ try {
   assert.equal(await p.getByText(order, { exact: true }).count(), 0);
   await p.setViewportSize({ width: 390, height: 844 });
   await shot("mobile");
+  await btn("Review order").click();
   await btn("Check order").click();
   await seen("Mismatch");
   await btn("Use verified values").click();
   await seen("Ready");
   await btn("Approve simulated order").click();
+  await btn("Confirm approval").click();
   await seen("Approved");
   await shot("mobile-approval");
   await p.reload();
@@ -163,18 +172,17 @@ try {
     ["PO-1540", "12.50", "Duplicate"],
     ["LAB-975", "12.49", "Registry hold"],
   ]) {
+    await btn("Upload document").click();
     const csv =
       "order,customer,sku,quantity,unitPrice\n" +
       po +
       ",North Mill,AX-120,7," +
       price;
-    await p
-      .locator("input[type=file]")
-      .setInputFiles({
-        name: "test.csv",
-        mimeType: "text/csv",
-        buffer: Buffer.from(csv),
-      });
+    await p.locator("input[type=file]").setInputFiles({
+      name: "test.csv",
+      mimeType: "text/csv",
+      buffer: Buffer.from(csv),
+    });
     await p.getByRole("checkbox", { name: /I checked/ }).check();
     await btn("Add to sandbox").click();
     await btn("Check order").click();
@@ -183,15 +191,14 @@ try {
   }
   await p.reload();
   await seen("MAIL-02");
+  await btn("Upload document").click();
   const practice = await p.request.get(origin + "/assets/example.pdf");
   assert.equal(practice.status(), 200);
-  await p
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "practice.pdf",
-      mimeType: "application/pdf",
-      buffer: await practice.body(),
-    });
+  await p.locator("input[type=file]").setInputFiles({
+    name: "practice.pdf",
+    mimeType: "application/pdf",
+    buffer: await practice.body(),
+  });
   await p.locator(".proof pre").waitFor({ timeout: 75000 });
   assert.equal(await p.getByLabel("Source Quantity").inputValue(), "24");
   assert.equal(
@@ -204,6 +211,7 @@ try {
   await btn("Check order").click();
   await seen("Ready");
   await btn("Approve simulated order").click();
+  await btn("Confirm approval").click();
   await seen("Approved");
   assert.deepEqual(errors, []);
   assert.deepEqual(

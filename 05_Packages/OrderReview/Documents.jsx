@@ -64,6 +64,9 @@ export default function Documents({
   refreshApp,
   sandbox: DEMO = false,
   standalone = false,
+  layout,
+  onImported,
+  requestApproval,
 }) {
   const [store, set] = useState({ items: [], revision: 0 }),
     [id, select] = useState(""),
@@ -191,10 +194,11 @@ export default function Documents({
           revision: current.revision,
         });
       const value = await request(action ? "review" : "import", body);
-      clear();
+      if (!layout || !action) clear();
       select(value.id);
       await sync();
       await refreshApp?.();
+      if (!action) onImported?.();
     } catch (e) {
       fail(e.message);
       await sync().catch(() => {});
@@ -207,387 +211,400 @@ export default function Documents({
     edit(rows.map((r, j) => (i === j ? { ...r, [k]: v } : r)));
   };
   const r = current;
-  return (
-    <div className="documents">
-      <div className="intake panel">
-        <div className="line">
-          <h2>{DEMO ? "Document sandbox" : "Document intake"}</h2>
-          {DEMO ? (
-            <button onClick={() => location.reload()}>
-              <RotateCcw />
-              Reset sandbox
-            </button>
-          ) : (
-            <button onClick={() => sync().catch((e) => fail(e.message))}>
-              <RefreshCw />
-              Refresh records
-            </button>
-          )}
-        </div>
-        <p>
-          {DEMO
-            ? "This is a sandbox, not the full version. Try your own redacted test documents. Files and orders stay in this tab. Reset or reload to clear them. No live submission or private connection."
-            : standalone
-              ? "Standalone training workspace. Files and OCR text stay in the browser. Reviewed fields are saved on this computer. ERP submission is simulated."
-              : "Files and OCR text stay on this device. Reviewed fields you add will be shared with authorized users on your organization’s host. ERP submission is simulated."}
-        </p>
-        {writer && !rows.length && !progress && (
-          <>
-            <button
-              className="drop"
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={(e) => {
-                e.preventDefault();
-                load([...e.dataTransfer.files]);
-              }}
-              onClick={() => input.current.click()}
-            >
-              <FileUp />
-              <span>
-                Choose a file or drop it here
-                <small>
-                  PDF, JPG or PNG · English OCR · 20 pages, 15 MB max
-                </small>
-                <small>
-                  CSV or JSON · 64 KB per file · 10 orders per{" "}
-                  {DEMO ? "set" : "import"}
-                </small>
-              </span>
-            </button>
-            <input
-              hidden
-              type="file"
-              aria-label="Choose documents"
-              ref={input}
-              accept=".pdf,.jpg,.jpeg,.png,.csv,.json"
-              multiple
-              onChange={(e) => {
-                load([...e.target.files]);
-                e.target.value = "";
-              }}
-            />
-            <div className="tools">
-              <button
-                onClick={() => {
-                  clear();
-                  edit([draft()]);
-                }}
-              >
-                <Plus />
-                Enter an order
-              </button>
-              <a href="/assets/example.pdf" download="practice-order.pdf">
-                <FileText />
-                Sample scan
-              </a>
-              <a
-                download="orders.csv"
-                href={
-                  "data:text/csv;charset=utf-8," + encodeURIComponent(template)
-                }
-              >
-                CSV template
-              </a>
-            </div>
-            <details>
-              <summary>Supported fields</summary>
-              <p>
-                Use one product per order. The reader scans every page and
-                suggests fields from labels like “Order ID”, “Customer”, “SKU”,
-                “Quantity” and “Unit price”. Review every value. Add another row
-                for a separate order. For JSON use the CSV keys in an object or
-                array. Optional entry fields are entryCustomer, entrySku,
-                entryQuantity and entryUnitPrice. Prices are in US dollars.
-              </p>
-            </details>
-          </>
+  const intakePanel = (
+    <div className="intake panel">
+      <div className="line">
+        <h2>{DEMO ? "Document sandbox" : "Document intake"}</h2>
+        {DEMO ? (
+          <button onClick={() => location.reload()}>
+            <RotateCcw />
+            Reset sandbox
+          </button>
+        ) : (
+          <button onClick={() => sync().catch((e) => fail(e.message))}>
+            <RefreshCw />
+            Refresh records
+          </button>
         )}
-        {!writer && (
-          <p>Read-only access. You can inspect records and their decisions.</p>
-        )}
-        {progress && (
-          <div className="line">
-            <strong role="status">{progress}</strong>
-            <button onClick={clear}>Cancel</button>
-          </div>
-        )}
-        {!!rows.length && (
-          <>
-            <div className="line">
-              <h3>Review before adding</h3>
-              <button onClick={clear}>
-                <X />
-                Discard
-              </button>
-            </div>
-            {pages.length > 0 && (
-              <>
-                <div className="line">
-                  <button
-                    aria-label="Previous page"
-                    disabled={!n}
-                    onClick={() => page(n - 1)}
-                  >
-                    <ChevronLeft />
-                  </button>
-                  <strong>
-                    Page {n + 1} of {pages.length} · OCR {pages[n].confidence}%
-                  </strong>
-                  <button
-                    aria-label="Next page"
-                    disabled={n >= pages.length - 1}
-                    onClick={() => page(n + 1)}
-                  >
-                    <ChevronRight />
-                  </button>
-                </div>
-                <div className="proof">
-                  <button
-                    className={zoom ? "enlarged" : ""}
-                    aria-label="Toggle page zoom"
-                    onClick={() => enlarge(!zoom)}
-                  >
-                    <img src={pages[n].url} alt={"Source page " + (n + 1)} />
-                  </button>
-                  <pre>
-                    {pages[n].text ||
-                      "No readable text on this page. Enter the values manually."}
-                  </pre>
-                </div>
-                <p>
-                  Confidence is an estimate. Check the document itself. Correct
-                  the source column and keep the proposed entry for comparison.
-                </p>
-              </>
-            )}
-            {suggestions.length > 0 && (
-              <details>
-                <summary>Original OCR suggestions</summary>
-                <p>
-                  {Object.keys(label)
-                    .map(
-                      (k) =>
-                        label[k] + " · " + (suggestions[0][k] || "Uncertain"),
-                    )
-                    .join(" / ")}
-                </p>
-                <small>File SHA-256 · {sourceRef.current?.digest}</small>
-              </details>
-            )}
-            {pages.some((p) => p.confidence < 85 || !p.text) && (
-              <p role="status">
-                Low confidence or unreadable page. Verify each value against the
-                image.
-              </p>
-            )}
-            {rows.map((row, i) => (
-              <div className="sheet" key={i}>
-                <label>
-                  Order ID
-                  <input
-                    value={row.order ?? ""}
-                    maxLength={60}
-                    onChange={(e) => update(i, "order", e.target.value)}
-                  />
-                </label>
-                <div className="pair">
-                  <strong>Source</strong>
-                  <strong>Proposed entry</strong>
-                </div>
-                {fields.map((k) => (
-                  <div className="pair" key={k}>
-                    {[k, entered(k)].map((key) => (
-                      <label key={key}>
-                        {label[k]}
-                        <input
-                          aria-label={
-                            (key === k ? "Source " : "Entry ") + label[k]
-                          }
-                          inputMode={
-                            k === "quantity"
-                              ? "numeric"
-                              : k === "unitPrice"
-                                ? "decimal"
-                                : "text"
-                          }
-                          value={row[key] ?? ""}
-                          placeholder={
-                            key === k ? "Required" : "Same as source"
-                          }
-                          maxLength={60}
-                          onChange={(e) => update(i, key, e.target.value)}
-                        />
-                      </label>
-                    ))}
-                  </div>
-                ))}
-                {rows.length > 1 && (
-                  <button
-                    onClick={() => {
-                      mark(false);
-                      edit(rows.filter((_, j) => i !== j));
-                    }}
-                  >
-                    Remove this order
-                  </button>
-                )}
-              </div>
-            ))}
-            {rows.length < 10 && (
-              <button
-                onClick={() => {
-                  mark(false);
-                  edit([...rows, draft(pages[n]?.text)]);
-                }}
-              >
-                <Plus />
-                Add another order
-              </button>
-            )}
-            <label className="confirm">
-              <input
-                type="checkbox"
-                checked={confirm}
-                onChange={(e) => mark(e.target.checked)}
-              />
-              I checked the source fields against my document.
-            </label>
-            <button
-              className="primary"
-              disabled={!confirm || busy}
-              onClick={() => commit()}
-            >
-              {DEMO
-                ? "Add to sandbox"
-                : standalone
-                  ? "Save reviewed fields"
-                  : "Share reviewed fields"}{" "}
-              <ArrowRight />
-            </button>
-            {store.items[0]?.sample && (
-              <small>Your first import replaces the examples.</small>
-            )}
-          </>
-        )}
-        {error && <p role="alert">{error}</p>}
       </div>
-      {r && !rows.length && !progress && (
-        <section>
-          <label>
-            {r.sample ? "Example orders" : "Reviewed documents"} ·{" "}
-            {store.items.length}
-            <select
-              value={r.id}
-              onChange={(e) => {
-                select(e.target.value);
-                fail("");
+      <p>
+        {DEMO
+          ? "This is a sandbox, not the full version. Try your own redacted test documents. Files and orders stay in this tab. Reset or reload to clear them. No live submission or private connection."
+          : standalone
+            ? "Standalone training workspace. Files and OCR text stay in the browser. Reviewed fields are saved on this computer. ERP submission is simulated."
+            : "Files and OCR text stay on this device. Reviewed fields you add will be shared with authorized users on your organization’s host. ERP submission is simulated."}
+      </p>
+      {writer && !rows.length && !progress && (
+        <>
+          <button
+            className="drop"
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              load([...e.dataTransfer.files]);
+            }}
+            onClick={() => input.current.click()}
+          >
+            <FileUp />
+            <span>
+              Choose a file or drop it here
+              <small>PDF, JPG or PNG · English OCR · 20 pages, 15 MB max</small>
+              <small>
+                CSV or JSON · 64 KB per file · 10 orders per{" "}
+                {DEMO ? "set" : "import"}
+              </small>
+            </span>
+          </button>
+          <input
+            hidden
+            type="file"
+            aria-label="Choose documents"
+            ref={input}
+            accept=".pdf,.jpg,.jpeg,.png,.csv,.json"
+            multiple
+            onChange={(e) => {
+              load([...e.target.files]);
+              e.target.value = "";
+            }}
+          />
+          <div className="tools">
+            <button
+              onClick={() => {
+                clear();
+                edit([draft()]);
               }}
             >
-              {store.items.map((x) => (
-                <option value={x.id} key={x.id}>
-                  {x.order} · {x.source.customer} · {x.state}
-                </option>
-              ))}
-            </select>
-          </label>
+              <Plus />
+              Enter an order
+            </button>
+            <a href="/assets/example.pdf" download="practice-order.pdf">
+              <FileText />
+              Sample scan
+            </a>
+            <a
+              download="orders.csv"
+              href={
+                "data:text/csv;charset=utf-8," + encodeURIComponent(template)
+              }
+            >
+              CSV template
+            </a>
+          </div>
+          <details>
+            <summary>Supported fields</summary>
+            <p>
+              Use one product per order. The reader scans every page and
+              suggests fields from labels like “Order ID”, “Customer”, “SKU”,
+              “Quantity” and “Unit price”. Review every value. Add another row
+              for a separate order. For JSON use the CSV keys in an object or
+              array. Optional entry fields are entryCustomer, entrySku,
+              entryQuantity and entryUnitPrice. Prices are in US dollars.
+            </p>
+          </details>
+        </>
+      )}
+      {!writer && (
+        <p>Read-only access. You can inspect records and their decisions.</p>
+      )}
+      {progress && (
+        <div className="line">
+          <strong role="status">{progress}</strong>
+          <button onClick={clear}>Cancel</button>
+        </div>
+      )}
+      {!!rows.length && (
+        <>
           <div className="line">
-            <h2>{r.order}</h2>
-            <strong>{r.state}</strong>
+            <h3>Review before adding</h3>
+            <button onClick={clear}>
+              <X />
+              Discard
+            </button>
           </div>
-          <p>
-            {reasons[r.state]}{" "}
-            {r.duplicate &&
-              r.state === "Duplicate" &&
-              "See " + r.duplicate + "."}
-          </p>
-          {r.validation && (
-            <div className="checks">
-              <strong>Synthetic registry · {r.validation.authority}</strong>
-              <p>
-                {Object.entries(r.validation.checks)
-                  .map(([k, v]) => k + " · " + v)
-                  .join(" / ")}
-              </p>
-              {r.validation.expectedCents !== undefined && (
-                <small>
-                  Contract price {money(r.validation.expectedCents)}
-                </small>
-              )}
-            </div>
-          )}
-          {r.reviewed && (
-            <small>
-              Reviewed by {r.reviewed.user} · {r.reviewed.method}
-              {r.reviewed.digest && " · File " + r.reviewed.digest.slice(0, 12)}
-            </small>
-          )}
-          <div className="compare">
-            <div>
-              <strong>Field</strong>
-              <strong>Source</strong>
-              <strong>Entry</strong>
-            </div>
-            {fields.map((k) => (
-              <div key={k} className={difference(r).includes(k) ? "diff" : ""}>
-                <span>{label[k]}</span>
-                <span>{fmt(k, r.source[k])}</span>
-                <span>{fmt(k, r.entry[k])}</span>
-              </div>
-            ))}
-            <div>
-              <strong>Total</strong>
-              {[r.source, r.entry].map((a, i) => (
-                <strong key={i}>{money(a.quantity * a.unitPrice)}</strong>
-              ))}
-            </div>
-          </div>
-          <div className="tools">
-            {(
-              {
-                Pending: ["check"],
-                Mismatch: ["correct", "route"],
-                Duplicate: ["route"],
-                "Registry hold": ["route"],
-                Ready: ["approve"],
-              }[r.state] || []
-            ).map(
-              (k) =>
-                can(k === "approve" ? "approve" : "inspect") && (
-                  <button
-                    className={k === "route" ? "" : "primary"}
-                    key={k}
-                    disabled={busy}
-                    onClick={() => commit(k)}
-                  >
-                    {steps[k]}
-                  </button>
-                ),
-            )}
-          </div>
-          {r.history.length > 0 && (
+          {pages.length > 0 && (
             <>
-              <h3>Decision history</h3>
-              {r.history.map((h, i) => (
-                <p key={i}>
-                  {h.result} by {h.actor} ·{" "}
-                  {new Date(h.at).toLocaleTimeString()}{" "}
-                  {h.action === "correct" &&
-                    h.delta
-                      .map(
-                        (k) =>
-                          label[k] +
-                          " " +
-                          fmt(k, r.original[k]) +
-                          " → " +
-                          fmt(k, r.source[k]),
-                      )
-                      .join(", ")}
-                </p>
-              ))}
+              <div className="line">
+                <button
+                  aria-label="Previous page"
+                  disabled={!n}
+                  onClick={() => page(n - 1)}
+                >
+                  <ChevronLeft />
+                </button>
+                <strong>
+                  Page {n + 1} of {pages.length} · OCR {pages[n].confidence}%
+                </strong>
+                <button
+                  aria-label="Next page"
+                  disabled={n >= pages.length - 1}
+                  onClick={() => page(n + 1)}
+                >
+                  <ChevronRight />
+                </button>
+              </div>
+              <div className="proof">
+                <button
+                  className={zoom ? "enlarged" : ""}
+                  aria-label="Toggle page zoom"
+                  onClick={() => enlarge(!zoom)}
+                >
+                  <img src={pages[n].url} alt={"Source page " + (n + 1)} />
+                </button>
+                <pre>
+                  {pages[n].text ||
+                    "No readable text on this page. Enter the values manually."}
+                </pre>
+              </div>
+              <p>
+                Confidence is an estimate. Check the document itself. Correct
+                the source column and keep the proposed entry for comparison.
+              </p>
             </>
           )}
-        </section>
+          {suggestions.length > 0 && (
+            <details>
+              <summary>Original OCR suggestions</summary>
+              <p>
+                {Object.keys(label)
+                  .map(
+                    (k) =>
+                      label[k] + " · " + (suggestions[0][k] || "Uncertain"),
+                  )
+                  .join(" / ")}
+              </p>
+              <small>File SHA-256 · {sourceRef.current?.digest}</small>
+            </details>
+          )}
+          {pages.some((p) => p.confidence < 85 || !p.text) && (
+            <p role="status">
+              Low confidence or unreadable page. Verify each value against the
+              image.
+            </p>
+          )}
+          {rows.map((row, i) => (
+            <div className="sheet" key={i}>
+              <label>
+                Order ID
+                <input
+                  value={row.order ?? ""}
+                  maxLength={60}
+                  onChange={(e) => update(i, "order", e.target.value)}
+                />
+              </label>
+              <div className="pair">
+                <strong>Source</strong>
+                <strong>Proposed entry</strong>
+              </div>
+              {fields.map((k) => (
+                <div className="pair" key={k}>
+                  {[k, entered(k)].map((key) => (
+                    <label key={key}>
+                      {label[k]}
+                      <input
+                        aria-label={
+                          (key === k ? "Source " : "Entry ") + label[k]
+                        }
+                        inputMode={
+                          k === "quantity"
+                            ? "numeric"
+                            : k === "unitPrice"
+                              ? "decimal"
+                              : "text"
+                        }
+                        value={row[key] ?? ""}
+                        placeholder={key === k ? "Required" : "Same as source"}
+                        maxLength={60}
+                        onChange={(e) => update(i, key, e.target.value)}
+                      />
+                    </label>
+                  ))}
+                </div>
+              ))}
+              {rows.length > 1 && (
+                <button
+                  onClick={() => {
+                    mark(false);
+                    edit(rows.filter((_, j) => i !== j));
+                  }}
+                >
+                  Remove this order
+                </button>
+              )}
+            </div>
+          ))}
+          {rows.length < 10 && (
+            <button
+              onClick={() => {
+                mark(false);
+                edit([...rows, draft(pages[n]?.text)]);
+              }}
+            >
+              <Plus />
+              Add another order
+            </button>
+          )}
+          <label className="confirm">
+            <input
+              type="checkbox"
+              checked={confirm}
+              onChange={(e) => mark(e.target.checked)}
+            />
+            I checked the source fields against my document.
+          </label>
+          <button
+            className="primary"
+            disabled={!confirm || busy}
+            onClick={() => commit()}
+          >
+            {DEMO
+              ? "Add to sandbox"
+              : standalone
+                ? "Save reviewed fields"
+                : "Share reviewed fields"}{" "}
+            <ArrowRight />
+          </button>
+          {store.items[0]?.sample && (
+            <small>Your first import replaces the examples.</small>
+          )}
+        </>
       )}
+      {error && <p role="alert">{error}</p>}
+    </div>
+  );
+  const reviewPanel = r && (layout || (!rows.length && !progress)) && (
+    <section>
+      <label>
+        {r.sample ? "Example orders" : "Reviewed documents"} ·{" "}
+        {store.items.length}
+        <select
+          value={r.id}
+          onChange={(e) => {
+            select(e.target.value);
+            fail("");
+          }}
+        >
+          {store.items.map((x) => (
+            <option value={x.id} key={x.id}>
+              {x.order} · {x.source.customer} · {x.state}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div className="line">
+        <h2>{r.order}</h2>
+        <strong>{r.state}</strong>
+      </div>
+      <p>
+        {reasons[r.state]}{" "}
+        {r.duplicate && r.state === "Duplicate" && "See " + r.duplicate + "."}
+      </p>
+      {r.validation && (
+        <div className="checks">
+          <strong>Synthetic registry · {r.validation.authority}</strong>
+          <p>
+            {Object.entries(r.validation.checks)
+              .map(([k, v]) => k + " · " + v)
+              .join(" / ")}
+          </p>
+          {r.validation.expectedCents !== undefined && (
+            <small>Contract price {money(r.validation.expectedCents)}</small>
+          )}
+        </div>
+      )}
+      {r.reviewed && (
+        <small>
+          Reviewed by {r.reviewed.user} · {r.reviewed.method}
+          {r.reviewed.digest && " · File " + r.reviewed.digest.slice(0, 12)}
+        </small>
+      )}
+      <div className="compare">
+        <div>
+          <strong>Field</strong>
+          <strong>Source</strong>
+          <strong>Entry</strong>
+        </div>
+        {fields.map((k) => (
+          <div key={k} className={difference(r).includes(k) ? "diff" : ""}>
+            <span>{label[k]}</span>
+            <span>{fmt(k, r.source[k])}</span>
+            <span>{fmt(k, r.entry[k])}</span>
+          </div>
+        ))}
+        <div>
+          <strong>Total</strong>
+          {[r.source, r.entry].map((a, i) => (
+            <strong key={i}>{money(a.quantity * a.unitPrice)}</strong>
+          ))}
+        </div>
+      </div>
+      <div className="tools">
+        {(
+          {
+            Pending: ["check"],
+            Mismatch: ["correct", "route"],
+            Duplicate: ["route"],
+            "Registry hold": ["route"],
+            Ready: ["approve"],
+          }[r.state] || []
+        ).map(
+          (k) =>
+            can(k === "approve" ? "approve" : "inspect") && (
+              <button
+                className={k === "route" ? "" : "primary"}
+                key={k}
+                disabled={busy}
+                onClick={() =>
+                  k === "approve" && requestApproval
+                    ? requestApproval(r, () => commit(k))
+                    : commit(k)
+                }
+              >
+                {steps[k]}
+              </button>
+            ),
+        )}
+      </div>
+      {r.history.length > 0 && (
+        <>
+          <h3>Decision history</h3>
+          {r.history.map((h, i) => (
+            <p key={i}>
+              {h.result} by {h.actor} · {new Date(h.at).toLocaleTimeString()}{" "}
+              {h.action === "correct" &&
+                h.delta
+                  .map(
+                    (k) =>
+                      label[k] +
+                      " " +
+                      fmt(k, r.original[k]) +
+                      " → " +
+                      fmt(k, r.source[k]),
+                  )
+                  .join(", ")}
+            </p>
+          ))}
+        </>
+      )}
+    </section>
+  );
+  if (layout)
+    return layout({
+      intakePanel,
+      reviewPanel,
+      items: store.items,
+      current,
+      error,
+      busy,
+      hasDraft: Boolean(rows.length || progress),
+      selectRecord(nextId) {
+        select(nextId);
+        fail("");
+      },
+    });
+  return (
+    <div className="documents">
+      {intakePanel}
+      {reviewPanel}
     </div>
   );
 }

@@ -7,3 +7,7 @@ For v0.5.0 see [standalone document review and package ownership](DOCUMENTS.md).
 ## Public demonstration
 
 Use the [publication skill](skills/publication/SKILL.md) before changing review, recognition, distribution or release claims. Run the independent sandbox build from 04_Apps/Sandbox. A root build needs the authorized runtime. Report a skipped root check explicitly. Keep the browser intake separate from the private service. Never include documents, operational logs, credentials or proprietary runtime archives in a public artifact. Use only fictional evidence in screenshots. Preserve component licenses and history.
+
+## Local Surface preview
+
+Read [the interaction contract](05_Packages/Surface/README.md) and [the review skill](skills/surface-review/SKILL.md). Keep the public v0.5.1 evidence separate from local results. Do not publish this design study without operator direction.
