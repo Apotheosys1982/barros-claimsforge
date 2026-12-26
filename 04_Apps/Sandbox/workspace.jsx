@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Layers,
   House,
@@ -8,19 +8,12 @@ import {
   History,
   GraduationCap,
   Settings,
-  Search,
   Sparkles,
   Upload,
   Server,
   ChevronRight,
   ArrowRight,
-  PanelLeft,
-  Menu,
   X,
-  Send,
-  CheckCircle2,
-  Circle,
-  TriangleAlert,
   ArrowLeft,
   ShieldCheck,
 } from "lucide-react";
@@ -30,6 +23,14 @@ import {
   Metrics,
   Modal,
   Navigation,
+  WorkspaceShell,
+  Briefing,
+  RecordTable,
+  Receipt,
+  ActivityLog,
+  Confirmation,
+  AssistantPanel,
+  SearchResults,
 } from "../../05_Packages/Surface/components.jsx";
 import { difference, label } from "../../05_Packages/OrderReview/orders.js";
 const money = (cents) =>
@@ -94,25 +95,17 @@ function Orders({ rows, open, overview, viewAll }) {
         )
       }
     >
-      {rows.length ? (
-        <>
-          <div className="order-row labels">
-            <span>Order</span>
-            <span>Customer</span>
-            <span>Status</span>
-          </div>
-          {rows.map((r) => (
-            <button className="order-row" key={r.id} onClick={() => open(r)}>
-              <strong>{r.order}</strong>
-              <span>{r.source.customer}</span>
-              <Tag r={r} />
-              <ChevronRight />
-            </button>
-          ))}
-        </>
-      ) : (
-        <p>All orders have been approved.</p>
-      )}
+      <RecordTable
+        columns={["Order", "Customer", "Status"]}
+        rows={rows.map((r) => ({
+          id: r.id,
+          primary: r.order,
+          secondary: r.source.customer,
+          status: <Tag r={r} />,
+        }))}
+        onSelect={(id) => open(rows.find((r) => r.id === id))}
+        empty="All orders have been approved."
+      />{" "}
     </Panel>
   );
 }
@@ -164,27 +157,7 @@ function Activity({ r }) {
         : "Resolve checks before approval.",
       "waiting",
     ]);
-  return (
-    <Panel title="Processing activity">
-      <ol className="events" aria-live="polite">
-        {events.map(([name, info, tone], i) => (
-          <li key={i}>
-            {tone === "waiting" ? (
-              <Circle />
-            ) : tone === "warn" ? (
-              <TriangleAlert />
-            ) : (
-              <CheckCircle2 />
-            )}
-            <div>
-              <strong>{name}</strong>
-              {info && <small>{info}</small>}
-            </div>
-          </li>
-        ))}
-      </ol>
-    </Panel>
-  );
+  return <ActivityLog title="Processing activity" events={events} />;
 }
 const queued = (rows) =>
   rows
@@ -265,73 +238,29 @@ function answer(message, items, current) {
   };
 }
 function Assistant({ items, current, open, conversation, update }) {
-  const [question, write] = useState("");
-  const bottom = useRef();
-  useEffect(() => {
-    bottom.current.scrollIntoView({ block: "nearest" });
-  }, [conversation]);
-  function respond(q) {
-    if (q.trim()) {
-      update([
-        ...conversation.slice(-19),
-        { question: q, ...answer(q, items, current) },
-      ]);
-      write("");
-    }
-  }
   return (
-    <>
-      <p>
-        Read-only answers from this tab. Responses reflect the order at the time
-        you asked.
-      </p>
-      <div className="chat" role="log" aria-label="Replies">
-        {conversation.map(({ question, body, rows }, i) => (
-          <div key={i}>
-            <strong>{question}</strong>
-            <p>{body}</p>
-            {rows.map((r) => (
-              <button key={r.id} className="link" onClick={() => open(r)}>
-                {r.order} · {r.source.customer} <ChevronRight />
-              </button>
-            ))}
-          </div>
-        ))}
-        <span ref={bottom} />
-      </div>
-      <div className="suggestions">
-        {["Which orders need attention?", "Explain the selected order"].map(
-          (q) => (
-            <button key={q} onClick={() => respond(q)}>
-              {q}
-            </button>
-          ),
-        )}
-      </div>
-      <form
-        className="composer"
-        onSubmit={(e) => {
-          e.preventDefault();
-          respond(question);
-        }}
-      >
-        <input
-          aria-label="Question"
-          autoComplete="off"
-          maxLength={180}
-          placeholder="Ask about an order…"
-          value={question}
-          onChange={(e) => write(e.target.value)}
-        />
-        <button
-          className="primary"
-          aria-label="Ask"
-          disabled={!question.trim()}
-        >
-          <Send />
-        </button>
-      </form>
-    </>
+    <AssistantPanel
+      description="Read-only answers from this tab. Responses reflect the order at the time you asked."
+      conversation={conversation}
+      suggestions={[
+        "Which orders need attention?",
+        "Explain the selected order",
+      ]}
+      placeholder="Ask about an order…"
+      onAsk={(q) =>
+        update([
+          ...conversation.slice(-19),
+          { question: q, ...answer(q, items, current) },
+        ])
+      }
+      links={({ rows }) =>
+        rows.map((r) => (
+          <button key={r.id} className="link" onClick={() => open(r)}>
+            {r.order} · {r.source.customer} <ChevronRight />
+          </button>
+        ))
+      }
+    />
   );
 }
 export default function Workspace({
@@ -408,61 +337,36 @@ export default function Workspace({
   const recordsChanged = items.map((r) => r.id).join("/");
   useEffect(() => update([]), [recordsChanged]);
   return (
-    <div className={"shell" + (compact ? " compact" : "")}>
-      <aside>
-        <div className="brand">
-          <Layers />
-          <span>ClaimsForge</span>
-        </div>
-        <Navigation
-          links={links}
-          current={selected}
-          onSelect={go}
-          compact={compact}
-        />
-        <div className="side-end">
-          <Server />
-          <span>Local sandbox</span>
+    <WorkspaceShell
+      name="ClaimsForge"
+      logo={<Layers />}
+      environment="Local sandbox"
+      environmentIcon={<Server />}
+      menu={() => show("ClaimsForge")}
+      placeholder="Search orders and customers…"
+      {...{ links, selected, go, compact, collapse, find }}
+      tools={
+        <>
+          {" "}
           <button
-            className="icon"
-            aria-label={compact ? "Expand navigation" : "Collapse navigation"}
-            onClick={() => collapse(!compact)}
+            aria-label="Ask assistant"
+            onClick={() => show("Order assistant")}
           >
-            <PanelLeft />
+            <Sparkles />
+            <span>Ask assistant</span>
           </button>
-        </div>
-      </aside>
-      <header>
-        <button
-          className="icon menu"
-          aria-label="Open navigation"
-          onClick={() => show("ClaimsForge")}
-        >
-          <Menu />
-        </button>
-        <strong className="small-brand">ClaimsForge</strong>
-        <button className="search" aria-label="Search workspace" onClick={find}>
-          <Search />
-          <span>Search orders and customers…</span>
-          <kbd>⌘ K</kbd>
-        </button>
-        <button
-          aria-label="Ask assistant"
-          onClick={() => show("Order assistant")}
-        >
-          <Sparkles />
-          <span>Ask assistant</span>
-        </button>
-        <button
-          className="primary upload"
-          aria-label={hasDraft ? "Resume review" : "Upload document"}
-          onClick={() => go("Documents")}
-        >
-          <Upload />
-          <span>{hasDraft ? "Resume review" : "Upload document"}</span>
-          <b>{hasDraft ? "Resume" : "Upload"}</b>
-        </button>
-      </header>
+          <button
+            className="primary upload"
+            aria-label={hasDraft ? "Resume review" : "Upload document"}
+            onClick={() => go("Documents")}
+          >
+            <Upload />
+            <span>{hasDraft ? "Resume review" : "Upload document"}</span>
+            <b>{hasDraft ? "Resume" : "Upload"}</b>
+          </button>
+        </>
+      }
+    >
       <main>
         <h1 tabIndex={-1}>
           {view === "Overview" ? "Operations overview" : view}
@@ -477,20 +381,17 @@ export default function Workspace({
                 year: "numeric",
               })}
             </p>
-            <section className="brief">
-              <h2>Review briefing</h2>
-              <p>A look at orders that need your attention.</p>
-              <Metrics
-                values={[
-                  ["Orders", items.length],
-                  ["Exceptions", issues.length],
-                  ["Approved", items.length - queue.length],
-                ]}
-              />
-              <button className="primary" onClick={() => go("Review queue")}>
-                Review queue <ArrowRight />
-              </button>
-            </section>
+            <Briefing
+              title="Review briefing"
+              description="A look at orders that need your attention."
+              values={[
+                ["Orders", items.length],
+                ["Exceptions", issues.length],
+                ["Approved", items.length - queue.length],
+              ]}
+              action="Review queue"
+              onAction={() => go("Review queue")}
+            />{" "}
             <div className="split">
               <Orders
                 rows={items.slice(0, 3)}
@@ -559,14 +460,13 @@ export default function Workspace({
               <p>No decisions yet. Check an order to create the first entry.</p>
             )}
             {history.map(({ r, h }, i) => (
-              <button key={i} className="record" onClick={() => open(r)}>
-                <strong>{r.order}</strong>
-                <span>
-                  {h.result} · {h.actor}
-                </span>
-                <small>{new Date(h.at).toLocaleTimeString()}</small>
-                <ChevronRight />
-              </button>
+              <Receipt
+                key={i}
+                record={r.order}
+                result={h.result + " · " + h.actor}
+                time={new Date(h.at).toLocaleTimeString()}
+                open={() => open(r)}
+              />
             ))}
           </Panel>
         )}
@@ -645,25 +545,19 @@ export default function Workspace({
             <Navigation links={links} current={selected} onSelect={go} />
           )}
           {overlay === "Search workspace" && (
-            <>
-              <input
-                autoFocus
-                type="search"
-                aria-label="Find orders"
-                placeholder="Order ID, customer, SKU or status"
-                value={query}
-                onChange={(e) => search(e.target.value)}
-              />
-              {results.length === 0 && <p>No matching orders.</p>}
-              {results.map((r) => (
-                <button className="record" key={r.id} onClick={() => open(r)}>
-                  <strong>{r.order}</strong>
-                  <span>{r.source.customer}</span>
-                  <ChevronRight />
-                </button>
-              ))}
-            </>
-          )}
+            <SearchResults
+              label="Find orders"
+              placeholder="Order ID, customer, SKU or status"
+              {...{ query, search }}
+              empty="No matching orders."
+              results={results.map((r) => ({
+                id: r.id,
+                primary: r.order,
+                secondary: r.source.customer,
+              }))}
+              open={(id) => open(results.find((r) => r.id === id))}
+            />
+          )}{" "}
           {overlay === "Reset sandbox" && (
             <>
               <p>
@@ -684,11 +578,17 @@ export default function Workspace({
         </Modal>
       )}
       {approval && (
-        <Modal
+        <Confirmation
           title="Confirm simulated approval"
-          onClose={closeApproval}
-          closeIcon={<X />}
+          onCancel={closeApproval}
+          busy={busy}
+          onConfirm={() => {
+            closeApproval();
+            approval.execute();
+          }}
+          confirmLabel="Confirm approval"
         >
+          {" "}
           <h3>
             {approval.order.order} · {approval.order.source.customer}
           </h3>
@@ -697,21 +597,8 @@ export default function Workspace({
             {money(total(approval.order.entry))}
           </p>
           <p>This records approval in this tab only. No order will be sent.</p>
-          <div className="actions">
-            <button onClick={closeApproval}>Cancel</button>
-            <button
-              className="primary"
-              disabled={busy}
-              onClick={() => {
-                closeApproval();
-                approval.execute();
-              }}
-            >
-              Confirm approval
-            </button>
-          </div>
-        </Modal>
+        </Confirmation>
       )}
-    </div>
+    </WorkspaceShell>
   );
 }

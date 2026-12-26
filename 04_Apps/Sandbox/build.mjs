@@ -1,3 +1,4 @@
+import "./verify-surface.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { build } from "esbuild";

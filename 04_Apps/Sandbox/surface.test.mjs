@@ -61,6 +61,10 @@ try {
   await click("Ask");
   await page.getByText(/Only the review controls/).waitFor();
   await capture("assistant");
+  await page.getByLabel("Question", { exact: true }).fill("Explain PO-999999");
+  await click("Ask");
+  await page.getByText(/couldn't find that order/).waitFor();
+  checks.push("Explicit unavailable record response");
   await page.keyboard.press("Escape");
   await see("Mismatch");
   await click("Use verified values");
