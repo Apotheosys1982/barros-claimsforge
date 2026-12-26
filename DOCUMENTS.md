@@ -1,3 +1,7 @@
+# Review environments
+
+For the v0.5.1 public sandbox use the [independent build](RECOVERY.md). The v0.5.0 training and service contract below still applies to the controlled root application. The public demo keeps decisions in memory only.
+
 # Authoritative workflow · 0.5.0
 
 ClaimsForge owns the domain rule engine. 05_Packages/DocumentReader contains the domain-neutral PDF.js and Tesseract.js reader and build assets. It exposes scan(file, progress, signal) and returns page previews, OCR text and recognition confidence. No order schema or Gateway import is required. 05_Packages/OrderReview provides the intake UI, decision engine and independently maintained training-1 records. Access/claims.mjs exposes the authorized private worker. The private host supplies actor, grants and serialized persistence. The standalone API supplies a fixed local actor and file-backed transactions. The two installations have separate records.

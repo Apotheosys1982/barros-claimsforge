@@ -1,0 +1,5 @@
+https://shieldcn.dev/docs
+version.svg  https://shieldcn.dev/badge/release-v0.5.1-166755.svg?logo=github
+sandbox.svg  https://shieldcn.dev/badge/sandbox-live-166755.svg?logo=netlify
+ocr.svg  https://shieldcn.dev/badge/OCR-in%20browser-202a29.svg?logo=webassembly
+tests.svg  https://shieldcn.dev/badge/tests-48%20passed-202a29.svg?logo=nodedotjs

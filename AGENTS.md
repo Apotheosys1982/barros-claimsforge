@@ -3,3 +3,7 @@ Read START-HERE.md and 01_Architecture before changes. Preserve synthetic isolat
 
 
 For v0.5.0 see [standalone document review and package ownership](DOCUMENTS.md). Run the independent scan challenge before accepting an OCR change. Keep the older training fixtures labeled.
+
+## Public demonstration
+
+Use the [publication skill](skills/publication/SKILL.md) before changing review, recognition, distribution or release claims. Run the independent sandbox build from 04_Apps/Sandbox. A root build needs the authorized runtime. Report a skipped root check explicitly. Keep the browser intake separate from the private service. Never include documents, operational logs, credentials or proprietary runtime archives in a public artifact. Use only fictional evidence in screenshots. Preserve component licenses and history.

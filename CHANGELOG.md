@@ -1,3 +1,7 @@
+# ClaimsForge 0.5.1 · 26 December 2026
+
+Published a dedicated browser sandbox with separate dependencies, temporary order review and a practice registry. Added independent OCR-to-approval checks, desktop and mobile captures, release verification and recovery instructions. Retained the existing training and Gateway code.
+
 # ClaimsForge 0.5.0 · Document review
 
 Open **+ → Scan documents** to read a printed English order in a PDF, JPEG or PNG. Review each page and correct uncertain values. Compare the proposed entry with the reviewed source and the training registry before separate approval. Try the included two-page sample or a new redacted test document.
