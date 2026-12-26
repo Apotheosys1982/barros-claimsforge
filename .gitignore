@@ -6,3 +6,5 @@ dist/
 /21_Distribution/SHA256SUMS
 /21_Distribution/WO002-SHA256SUMS
 /vendor/*.tgz
+
+.netlify/

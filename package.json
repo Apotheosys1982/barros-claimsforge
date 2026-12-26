@@ -1,6 +1,6 @@
 {
   "name": "barros-claimsforge",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,7 +13,10 @@
     "durability": "node 10_Validation/durability.mjs",
     "model": "tsx 10_Validation/model.ts 10_Validation/Proof/heldout.json",
     "verify-runtime": "node 16_DeveloperTooling/verify-runtime.mjs",
-    "prebuild": "npm run verify-runtime"
+    "prebuild": "npm run verify-runtime",
+    "sandbox": "npm --prefix 04_Apps/Sandbox start",
+    "build:sandbox": "npm --prefix 04_Apps/Sandbox run build",
+    "test:sandbox": "npm --prefix 04_Apps/Sandbox test"
   },
   "dependencies": {
     "@barros/cooperative-runtime": "file:vendor/barros-cooperative-runtime-0.1.0-rc.10.tgz",
