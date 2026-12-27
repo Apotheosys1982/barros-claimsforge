@@ -84,3 +84,5 @@ console.log(
   Object.keys(built.metafile.inputs).length,
   "inputs",
 );
+import presentPublicIdentity from "../../presentation/install.mjs";
+presentPublicIdentity("dist");

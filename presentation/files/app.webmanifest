@@ -1,0 +1,30 @@
+{
+  "name": "BARROS ClaimsForge",
+  "short_name": "ClaimsForge",
+  "id": "/",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#0B513B",
+  "background_color": "#F5F7F4",
+  "icons": [
+    {
+      "src": "https://barros-claimsforge.netlify.app/barros-192-b947358a9d.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://barros-claimsforge.netlify.app/barros-512-926eabc42a.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://barros-claimsforge.netlify.app/barros-512-926eabc42a.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

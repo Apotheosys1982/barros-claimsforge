@@ -11,3 +11,7 @@ Use the [publication skill](skills/publication/SKILL.md) before changing review,
 ## Surface v0.1.0
 
 Apply the [canonical procedures](https://github.com/Apotheosys1982/barros-surface/blob/v0.1.0/AGENTS.md), [local pin](05_Packages/Surface/README.md) and [review skill](skills/surface-review/SKILL.md). Keep OCR, state transitions and permissions in ClaimsForge. An assistant question can read the queue or explain the selected record. Approval belongs to a human using the normal review controls. Reject unknown evidence and verify denied requests by checking the record and receipt count. Run npm run test:sandbox with the sandbox server running.
+
+## Public presentation
+
+Apply the [Surface v0.1.0 presentation gate](https://github.com/Apotheosys1982/barros-surface/blob/main/PRESENTATION.md) before closing any public release. Verify the linked demo, desktop and mobile task, installed identity, server-delivered social preview and GitHub presentation. Run the Surface negative controls and compare live bytes against the approved build. Preserve runtime ownership and private boundaries.

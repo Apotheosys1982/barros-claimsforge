@@ -47,3 +47,9 @@ Open [127.0.0.1:4176](http://127.0.0.1:4176). Run `npm test` from another termin
 The root training build requires a separately authorized CognitionForge archive. The public sandbox runs independently. See [installation and recovery](RECOVERY.md) and [training workflows](DOCUMENTS.md).
 
 [Architecture](ARCHITECTURE.md) · [Changes](CHANGELOG.md) · [Agent instructions](AGENTS.md) · [Rights](LICENSE.md) · [Credits and notices](NOTICE.md)
+
+## Public presentation
+
+[Open ClaimsForge](https://barros-claimsforge.netlify.app/) · [Install identity and release notes](presentation/RELEASE.md)
+
+[![Public preview for ClaimsForge](presentation/files/barros-card-1de16a71c0.jpg)](https://barros-claimsforge.netlify.app/)
